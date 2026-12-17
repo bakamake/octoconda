@@ -5,6 +5,7 @@ max-import-releases = 1
 [[packages]]
 repository = "EmmyLuaLs/emmylua-analyzer-rust"
 name = "emmylua_ls"
+release-prefix = "emmylua_ls"
 platforms = { win-32 = 'win32-ia32\.zip$' }
 
 [[packages]]
