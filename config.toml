@@ -18,6 +18,10 @@ repository = "oven-sh/bun"
 platforms = { linux-64 = '^bun-linux-x64\.zip$', linux-aarch64 = '^bun-linux-aarch64\.zip$' }
 
 [[packages]]
+repository = "neurosnap/zmx"
+platforms = { linux-64 = 'zmx-.*-linux-x86_64\.tar\.gz$', linux-32 = "null", linux-aarch64 = "null", osx-64 = "null", osx-arm64 = "null", win-32 = "null", win-64 = "null", win-arm64 = "null" }
+
+[[packages]]
 repository = "pkgforge/soar"
 name = "soar-cli"
 release-prefix = "soar"
