@@ -1,6 +1,6 @@
 [conda]
-channel = "github-releases"
-max-import-releases = 10
+channel = "bakamake/bakamake"
+max-import-releases = 1
 
 [[packages]]
 repository = "oven-sh/bun"

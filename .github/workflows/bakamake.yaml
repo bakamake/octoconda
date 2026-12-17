@@ -1,4 +1,4 @@
-name: octoconda
+name: bakamake packages
 
 on:
   workflow_dispatch:
@@ -15,7 +15,7 @@ on:
         description: Regex filter for repositories (overrides the matrix split)
         type: string
   schedule:
-    - cron: "4 0,2,4,6,8,10,12,14,16,18,20,22 * * *"
+    - cron: "43 4 * * *"
 
 concurrency:
   group: ${{ github.workflow }}
@@ -62,54 +62,10 @@ jobs:
     name: Sync packages
     needs: build
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - name: "0-ar"
-            filter: "(?i)^([0-9]|a[^s-z])"
-          - name: "as-bn"
-            filter: "(?i)^(a[s-z]|b[^o-z])"
-          - name: "bo-ck"
-            filter: "(?i)^(b[o-z]|c[^l-z])"
-          - name: "cl-dc"
-            filter: "(?i)^(c[l-z]|d[^d-z])"
-          - name: "dd-eq"
-            filter: "(?i)^(d[d-z]|e[^r-z])"
-          - name: "er-gd"
-            filter: "(?i)^(e[r-z]|f|g[^e-z])"
-          - name: "ge-gq"
-            filter: "(?i)^g[e-q]"
-          - name: "gr-im"
-            filter: "(?i)^(g[r-z]|h|i[^n-z])"
-          - name: "in-jt"
-            filter: "(?i)^(i[n-z]|j[^u-z])"
-          - name: "ju-ko"
-            filter: "(?i)^(j[u-z]|k[^p-z])"
-          - name: "kp-lr"
-            filter: "(?i)^(k[p-z]|l[^s-z])"
-          - name: "ls-mj"
-            filter: "(?i)^(l[s-z]|m[^k-z])"
-          - name: "mk-nt"
-            filter: "(?i)^(m[k-z]|n[^u-z])"
-          - name: "nu-pj"
-            filter: "(?i)^(n[u-z]|o|p[^k-z])"
-          - name: "pk-rh"
-            filter: "(?i)^(p[k-z]|q|r[^i-z])"
-          - name: "ri-sh"
-            filter: "(?i)^(r[i-z]|s[^i-z])"
-          - name: "si-ss"
-            filter: "(?i)^s[i-s]"
-          - name: "st-tg"
-            filter: "(?i)^(s[t-z]|t[^h-z])"
-          - name: "th-vn"
-            filter: "(?i)^(t[h-z]|u|v[^o-z])"
-          - name: "vo-z"
-            filter: "(?i)^(v[o-z]|[w-z])"
     env:
       CONFIG_FILE: ${{ github.event.inputs.configFile || 'config.toml' }}
       WORK_DIR: ${{ github.event.inputs.workDir || './work_dir' }}
-      FILTER: ${{ github.event.inputs.filter || matrix.filter }}
+      FILTER: ${{ github.event.inputs.filter || '^(oven-sh/bun|pkgforge/soar)$' }}
 
     steps:
       - name: Apply OS updates
@@ -144,13 +100,13 @@ jobs:
       - name: Restore state cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: .octoconda-state.json
-          key: octoconda-state-${{ matrix.name }}
+          path: .octoconda-state-bakamake.json
+          key: octoconda-state-bakamake
 
       - name: Run octoconda
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./octoconda "--work-dir=${WORK_DIR}" "--config-file=${CONFIG_FILE}" "--filter=${FILTER}" "--state-file=.octoconda-state-${{ matrix.name }}.json"
+        run: ./octoconda "--work-dir=${WORK_DIR}" "--config-file=${CONFIG_FILE}" "--filter=${FILTER}" "--state-file=.octoconda-state-bakamake.json"
 
       - name: Build and upload packages
         run: |
@@ -165,7 +121,7 @@ jobs:
         if: always()
         run: |
           { \
-            echo "# Octoconda Report (${{ matrix.name }})"; \
+            echo "# Octoconda Report (bakamake)"; \
             echo; \
           } >> "$GITHUB_STEP_SUMMARY"
 
