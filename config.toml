@@ -3,6 +3,11 @@ channel = "bakamake/bakamake"
 max-import-releases = 1
 
 [[packages]]
+repository = "EmmyLuaLs/emmylua-analyzer-rust"
+name = "emmylua_ls"
+platforms = { win-32 = 'win32-ia32\.zip$' }
+
+[[packages]]
 repository = "oven-sh/bun"
 platforms = { linux-64 = '^bun-linux-x64\.zip$', linux-aarch64 = '^bun-linux-aarch64\.zip$' }
 
