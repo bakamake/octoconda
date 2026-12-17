@@ -9,6 +9,11 @@ release-prefix = "emmylua_ls"
 platforms = { win-32 = 'win32-ia32\.zip$' }
 
 [[packages]]
+repository = "espressif/idf-im-ui"
+name = "eim"
+platforms = { linux-64 = 'eim-cli-linux-x64\.zip$', linux-32 = "null", linux-aarch64 = "null", osx-64 = "null", osx-arm64 = "null", win-32 = "null", win-64 = "null", win-arm64 = "null" }
+
+[[packages]]
 repository = "oven-sh/bun"
 platforms = { linux-64 = '^bun-linux-x64\.zip$', linux-aarch64 = '^bun-linux-aarch64\.zip$' }
 

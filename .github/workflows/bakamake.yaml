@@ -57,7 +57,7 @@ jobs:
     env:
       CONFIG_FILE: ${{ github.event.inputs.configFile || 'config.toml' }}
       WORK_DIR: ${{ github.event.inputs.workDir || './work_dir' }}
-      FILTER: ${{ github.event.inputs.filter || '^(EmmyLuaLs/emmylua-analyzer-rust|oven-sh/bun|pkgforge/soar)$' }}
+      FILTER: ${{ github.event.inputs.filter || '^(EmmyLuaLs/emmylua-analyzer-rust|espressif/idf-im-ui|oven-sh/bun|pkgforge/soar)$' }}
 
     steps:
       - name: Checkout code
