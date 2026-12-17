@@ -31,14 +31,6 @@ jobs:
     name: Build octoconda
     runs-on: ubuntu-latest
     steps:
-      - name: Apply OS updates
-        env:
-          DEBIAN_FRONTEND: noninteractive
-        run: |
-          sudo apt-mark hold firefox
-          sudo apt-get update
-          sudo apt-get upgrade -y
-
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -68,14 +60,6 @@ jobs:
       FILTER: ${{ github.event.inputs.filter || '^(oven-sh/bun|pkgforge/soar)$' }}
 
     steps:
-      - name: Apply OS updates
-        env:
-          DEBIAN_FRONTEND: noninteractive
-        run: |
-          sudo apt-mark hold firefox
-          sudo apt-get update
-          sudo apt-get upgrade -y
-
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
